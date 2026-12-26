@@ -5,6 +5,7 @@
 <link rel="stylesheet" href="style.css">
 <header>
   <div class="who"><h1 id="name">Spheres Sheet</h1><p id="classes"></p></div>
+  <span class="sizes" role="group" aria-label="Text size"><button id="smaller" class="quiet" type="button" title="Smaller text" aria-label="Smaller text">A−</button><button id="bigger" class="quiet" type="button" title="Bigger text" aria-label="Bigger text">A+</button></span>
   <button id="refresh" class="quiet" title="Read the sheet again">Refresh</button>
 </header>
 <p id="status" role="status"></p>
@@ -17,5 +18,6 @@
   <div class="row"><span class="dim">Who sees my rolls</span><span id="told" class="row"></span></div>
 </details>
 <section id="last" aria-live="polite"></section>
+<button id="corner" type="button" hidden title="Drag to resize. Double-click for the usual size." aria-label="Resize the panel: drag, or use the arrow keys"></button>
 <script type="module" src="panel.js"></script>
 </html>

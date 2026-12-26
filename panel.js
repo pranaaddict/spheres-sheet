@@ -4,6 +4,7 @@ import { check, rollFormula, bonuses, threat, signed, parse } from "./dice.js";
 import { $, el, button, onOff, status, dim, bar, stat } from "./ui.js";
 import { room, startTable, pages as tablePages, heard, damageButtons, sendInitiative, claimToken } from "./table.js";
 import { conditionBoxes } from "./rules.js";
+import { useSize, setSize, startCorner, startText } from "./size.js";
 
 const WHO = "spheres-sheet/who", OPEN = "spheres-sheet/open";
 const tabs = () => [...(link() || !room.gm ? ["Main", "Skills", "Magic"] : []), ...(room.on ? ["Order"] : []), ...(room.on && room.gm ? ["Targets", "Party"] : []), "Log", "Setup"];
@@ -176,7 +177,8 @@ const pages = {
         if (!link()) return status("That does not look like a link code.", "bad");
         tab = "Main"; draw(); work();
       }, { className: "main" }), button("Forget it", () => { save(CODE, ""); sheet = null; queue = []; if (room.on) publish(null); draw(); status("Forgotten in this browser."); })),
-      room.on ? [el("h2", {}, "Your token"), el("p", {}, "Select your token on the map, then press this. It then shows your health and conditions, and follows your sheet."), el("p", { className: "row" }, button("This is my token", claimToken))] : null];
+      room.on ? [el("h2", {}, "Your token"), el("p", {}, "Select your token on the map, then press this. It then shows your health and conditions, and follows your sheet."), el("p", { className: "row" }, button("This is my token", claimToken)),
+        el("h2", {}, "Panel size"), el("p", {}, "Or drag the bottom right corner. A− and A+ at the top change the text."), el("p", { className: "row" }, [["Usual", 400, 660], ["Large", 520, 800], ["Extra large", 660, 940]].map(([l, w, h]) => button(l, () => setSize({ w, h }))))] : null];
   },
 };
 
@@ -218,10 +220,11 @@ addEventListener("storage", e => { if (e.key === OPEN && e.newValue) { goTo(load
 // Pick up edits made in the sheet itself. Stops after 10 minutes without a click, or while hidden.
 setInterval(() => { if (sheet && !working && !document.hidden && Date.now() - lastTouch < 600000) work(); }, 30000);
 
+startText($("smaller"), $("bigger"));
 latest = log()[0] || null; draw(); drawLast(); drawOptions();
 if (link()) work();
 if (OBR.isAvailable) OBR.onReady(async () => {
-  room.open = goTo;
+  room.open = goTo; startCorner($("corner")); useSize().catch(e => console.error("Spheres Sheet:", e));
   await startTable({ redraw: draw, reread: () => { if (link()) work(); }, roll: (name, bonus) => { const r = d20(bonus); if (r) post(name, r, { char: "" }); } });
   OBR.broadcast.onMessage(CHANNEL, ({ data }) => { const r = clean(data); if (r && r.id !== latest?.id) heard(r); });
   if (room.gm && !link()) tab = "Order";

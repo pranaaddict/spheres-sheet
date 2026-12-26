@@ -99,3 +99,9 @@ export function change(f, c) {
     default: return f;
   }
 }
+
+// ---------- size of the panel ----------
+export const usual = { w: 400, h: 660 };
+const between = (x, low, high, other) => Number.isFinite(x) ? Math.round(Math.max(low, Math.min(high, x))) : other;
+/** Keeps the panel usable and its corner on the screen. */
+export function fit(s, screen) { return { w: between(s?.w, 320, Math.max(400, screen.w - 120), usual.w), h: between(s?.h, 360, Math.max(400, screen.h - 220), usual.h) }; }

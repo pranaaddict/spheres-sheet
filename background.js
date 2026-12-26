@@ -3,6 +3,7 @@ import { OBR, CHANNEL, DO, TOKEN, FIGHT, FOES, clean, addToLog } from "./shared.
 import { link, send, charId, publish, SUMMARY } from "./sheet.js";
 import { newest, cleanToken, cleanFight, change, upNext, conditionBoxes, noFight } from "./rules.js";
 import { parts, PART } from "./draw.js";
+import { useSize } from "./size.js";
 
 let gm = false, me = "", connection = "", ready = false, items = [], foes = false, fight = noFight(), sheet = null, wasSoon = false;
 const tell = (data, destination = "ALL") => OBR.broadcast.sendMessage(DO, data, { destination });
@@ -47,8 +48,11 @@ function copySheets() {
     if (old.length) await OBR.scene.items.updateItems(old.map(i => i.id), list => { for (const i of list) i.metadata[TOKEN] = by[i.metadata[TOKEN].char]; });
   });
 }
+/** One token per character on each map: a new one takes over from the old. */
 async function claim(token, char) {
-  await OBR.scene.items.updateItems([token], list => { for (const i of list) if (i.type === "IMAGE") i.metadata[TOKEN] = { kind: "pc", char, name: "Someone", max: 1, hp: 1 }; });
+  const all = await OBR.scene.items.getItems(); if (all.find(i => i.id === token)?.type !== "IMAGE") return;
+  const old = all.filter(i => i.id !== token && i.metadata[TOKEN]?.kind === "pc" && i.metadata[TOKEN].char === char).map(i => i.id);
+  await OBR.scene.items.updateItems([token, ...old], list => { for (const i of list) if (i.id === token) i.metadata[TOKEN] = { kind: "pc", char, name: "Someone", max: 1, hp: 1 }; else delete i.metadata[TOKEN]; });
   items = await OBR.scene.items.getItems(); copySheets();
 }
 
@@ -105,6 +109,7 @@ function roll({ data, connectionId }) {
 }
 
 OBR.onReady(async () => {
+  useSize().catch(e => console.error("Spheres Sheet:", e));   // so the panel opens at the size it was left
   [gm, connection] = [await OBR.player.getRole() === "GM", await OBR.player.getConnectionId()];
   OBR.broadcast.onMessage(CHANNEL, roll); OBR.broadcast.onMessage(DO, hear);
   OBR.player.onChange(p => { if (gm !== (p.role === "GM")) { gm = p.role === "GM"; redraw(); } copySheets(); });

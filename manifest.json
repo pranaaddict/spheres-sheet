@@ -1,6 +1,6 @@
 {
   "name": "Spheres Sheet",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "manifest_version": 1,
   "author": "Our table",
   "description": "Pathfinder 1e with Spheres from your Google Sheet: rolls, health on tokens, turn order and a party view.",
