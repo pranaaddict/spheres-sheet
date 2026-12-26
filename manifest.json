@@ -1,9 +1,9 @@
 {
   "name": "Spheres Sheet",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "manifest_version": 1,
   "author": "Our table",
-  "description": "Roll and spend from your Google Sheet: Pathfinder 1e with Spheres.",
+  "description": "Pathfinder 1e with Spheres from your Google Sheet: rolls, health on tokens, turn order and a party view.",
   "icon": "https://pranaaddict.github.io/spheres-sheet/icon.svg",
   "background_url": "https://pranaaddict.github.io/spheres-sheet/background.html",
   "action": {

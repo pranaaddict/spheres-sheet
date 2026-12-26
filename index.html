@@ -10,6 +10,12 @@
 <p id="status" role="status"></p>
 <nav id="tabs" role="tablist"></nav>
 <main id="page"></main>
+<details id="options">
+  <summary><strong>Roll options</strong> <span id="optionsNow" class="flag"></span></summary>
+  <div class="row"><label for="once">Bonus on the next roll</label><input id="once" placeholder="+2" maxlength="30" autocomplete="off"></div>
+  <div class="row"><input id="free" class="grow" placeholder="Any dice, like 2d6 + 3" aria-label="Any dice" maxlength="60" autocomplete="off"><button id="freeRoll" type="button">Roll</button><button id="freeDamage" type="button" title="The GM can then apply it to tokens">Roll as damage</button></div>
+  <div class="row"><span class="dim">Who sees my rolls</span><span id="told" class="row"></span></div>
+</details>
 <section id="last" aria-live="polite"></section>
 <script type="module" src="panel.js"></script>
 </html>
